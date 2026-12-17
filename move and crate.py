@@ -1,25 +1,24 @@
-
 import os
-
-nombre_archivo = input("Ingrese el nombre del archivo que desea mover: ")   
-accion = input("Ingrese la acción que desea realizar (mover o crear): ")
-
-if accion.lower() == "mover":
-    destino = input("Ingrese la ruta de destino: ")
+file_name = input("Enter the name of the file you want to move: ")   
+action = input("Enter the action you want to perform (move or create): ")
+if action.lower() == "move":
+    destination = input("Enter the destination path: ")
     try:
-        os.makedirs(destino, exist_ok=True)
-        ruta_final = os.path.join(destino,os.path.basename(nombre_archivo))
-        os.rename(nombre_archivo, ruta_final)
-        print(f"El archivo se ha movido a {destino}.")
+        os.makedirs(destination, exist_ok=True)
+        final_path = os.path.join(destination, os.path.basename(file_name))
+        os.rename(file_name, final_path)
+        print(f"The file has been moved to {destination}.")
     except OSError as e:
-        print(f"No se pudo mover el archivo: {e}")
-elif accion.lower() == "crear":
-    nombre = input("Ingrese el nombre del archivo que desea crear: ")
+        print(f"Could not move the file: {e}")
+elif action.lower() == "create":
+    folder = input("Enter the name of the folder you want to create: ")
     try:
-        with open(nombre, 'w') as archivo:
-            archivo.write("")  # Crea un archivo vacío
-        print(f"El archivo {nombre} ha sido creado.")
-    except Exception as e:
-        print(f"No se pudo crear el archivo: {e}")
-else:
-    print("Acción no reconocida. Por favor, ingrese 'mover' o 'crear'.")
+        os.makedirs(folder, exist_ok=True)
+        print(f"The folder '{folder}' has been created.")
+        move_there = input("Do you want to move the file to this folder? (y/n): ")
+        if move_there.lower() == "y":
+            final_path = os.path.join(folder, os.path.basename(file_name))
+            os.rename(file_name, final_path)
+            print(f"The file has been moved to '{folder}'.")
+    except OSError as e:
+        print(f"Could not complete the operation: {e}")
